@@ -1,0 +1,11 @@
+﻿Paso,n,Excluidos
+Egresos en las bases GRD 2019–2025,6.944.612,
+Diagnóstico principal I63,87.204,
+Excluye I63.6 (trombosis venosa cerebral no piógena),86.897,307
+Edad ≥18 años (2025: tramo ≥20 años),86.765,132
+Servicio de salud de residencia registrado,86.734,31
+Sexo registrado,86.728,6
+Fusión de egresos receptores de traslado con su egreso índice,86.091,637
+"Episodios, análisis principal",86.091,
+"Sensibilidad A, sin traslados (egreso índice)",75.244,
+"Sensibilidad B, sin hospital-años con probable subregistro de trombólisis",78.518,

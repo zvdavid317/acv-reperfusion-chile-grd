@@ -1,0 +1,48 @@
+$fig1_filas
+[1] 84 84
+
+$fig1_iguales
+[1] TRUE
+
+$fig2_filas
+[1] 29 29
+
+$fig2_iguales
+[1] TRUE
+
+$fig2_mismo_orden
+[1] TRUE
+
+$fig2_orden_dibujado_ok
+[1] TRUE
+
+$fig2_servicios_arriba_abajo
+[1] "METROPOLITANO CENTRAL > METROPOLITANO SURORIENTE > ARAUCO > CONCEPCIÓN > METROPOLITANO SUR > ARAUCANÍA SUR > METROPOLITANO ORIENTE > METROPOLITANO NORTE > METROPOLITANO OCCIDENTE > DEL RELONCAVÍ > BIOBIO > VALPARAISO SAN ANTONIO > ÑUBLE > TALCAHUANO > ARAUCANÍA NORTE > VIÑA DEL MAR QUILLOTA > CHILOÉ > ACONCAGUA > IQUIQUE > COQUIMBO > VALDIVIA > LIBERTADOR B. O HIGGINS > DEL MAULE > OSORNO > ANTOFAGASTA > ARICA > ATACAMA > MAGALLANES > AYSEN"
+
+$fig1_vs_anterior_filas
+[1] 84 84 84
+
+$fig1_vs_anterior_iguales
+[1] TRUE
+
+$fig2_vs_anterior_filas
+[1] 29 29 29
+
+$fig2_vs_anterior_iguales
+[1] TRUE
+
+$fig2_vs_anterior_mismo_orden
+[1] TRUE
+
+$fig2_atipicos_antes
+[1] "ARAUCO, DEL RELONCAVÍ, METROPOLITANO NORTE, METROPOLITANO OCCIDENTE, VALPARAISO SAN ANTONIO"
+
+$fig2_atipicos_ahora
+[1] "ARAUCO, DEL RELONCAVÍ, METROPOLITANO NORTE, METROPOLITANO OCCIDENTE, ÑUBLE, VALPARAISO SAN ANTONIO"
+
+$fig1_n_episodios_total
+[1] 86091
+
+$macrozonas_te_menos_10
+[1] "Norte 5; Austral 0"
+

@@ -1,0 +1,6 @@
+Orden (desde la carpeta que contiene scripts/, con la base descomprimida en datos/ y los resultados de la fase 2 en f2/resultados):
+  LANG=C.UTF-8 Rscript scripts/rev_mor.R datos/base_analitica_acv_2019_2025.csv scripts salidas/mor        (~30 min)
+  LANG=C.UTF-8 Rscript scripts/rev_figuras.R datos/base_analitica_acv_2019_2025.csv scripts salidas/figuras f2/resultados version_anterior tablas/Tabla3_servicios_atipicos.csv
+  LANG=C.UTF-8 Rscript scripts/rev_tabla3_cifras.R datos/base_analitica_acv_2019_2025.csv scripts salidas/tabla3_cifras f2/resultados salidas/mor cifras_4d_I64_I65_I66.csv
+  python3 scripts/rev_4d_I64_I65_I66_corrido_fase1.py salida_4d GRD_PUBLICO_2019.txt ... GRD_PUBLICO_2025.txt   (bases GRD completas)
+Requiere R 4.3.3 con data.table, lme4, ggplot2, scales, ragg, officer, flextable; fuente Liberation Sans.

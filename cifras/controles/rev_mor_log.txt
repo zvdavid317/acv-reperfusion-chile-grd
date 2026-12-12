@@ -1,0 +1,65 @@
+Cualquier reperfusión: 86091 episodios, 8340 eventos, 8527 celdas
+Trombectomía: 86091 episodios, 1524 eventos, 8527 celdas
+  R1: sigma2 = 0.2553; perfilando...
+Computing profile confidence intervals ...
+  R2: sigma2 = 0.2118; perfilando...
+Computing profile confidence intervals ...
+  T1: sigma2 = 4.2022; perfilando...
+Computing profile confidence intervals ...
+  T2: sigma2 = 2.1902; perfilando...
+Computing profile confidence intervals ...
+   id                                         modelo    sigma2 sigma2_li
+1: R1           Cualquier reperfusión, sin macrozona 0.2552751 0.1540845
+2: R2           Cualquier reperfusión, con macrozona 0.2118283 0.1280125
+3: T1 Trombectomía, sin covariable de servicio (A1a) 4.2021934 2.2724352
+4: T2          Trombectomía, con centro propio (A1b) 2.1902284 1.1615252
+   sigma2_ls      mor   mor_li    mor_ls         metodo conv mor_publicado
+1: 0.4582046 1.619216 1.454161  1.907291 AGHQ 10 puntos               1.62
+2: 0.3798486 1.551183 1.406753  1.800185 AGHQ 10 puntos               1.55
+3: 8.6202737 7.066515 4.211945 16.454495 AGHQ 10 puntos               7.07
+4: 4.5559777 4.102826 2.795546  7.660029 AGHQ 10 puntos               4.10
+         pcv coincide_publicado
+1:        NA               TRUE
+2: 0.1701962               TRUE
+3:        NA               TRUE
+4: 0.4787892               TRUE
+                cifra        valor
+1: p_global_macrozona 2.413778e-01
+2:       or_centro_te 1.617059e+01
+3:    or_centro_te_li 4.568095e+00
+4:    or_centro_te_ls 5.724221e+01
+5:     p_rv_centro_te 1.149802e-04
+6:            minutos 2.812743e+01
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: America/Santiago
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] lme4_1.1-35.1      Matrix_1.6-5       scales_1.3.0       ggplot2_3.4.4     
+[5] data.table_1.14.10
+
+loaded via a namespace (and not attached):
+ [1] vctrs_0.6.5      nlme_3.1-164     cli_3.6.2        rlang_1.1.3     
+ [5] generics_0.1.3   minqa_1.2.6      glue_1.7.0       colorspace_2.1-0
+ [9] fansi_1.0.5      grid_4.3.3       munsell_0.5.0    tibble_3.2.1    
+[13] MASS_7.3-60.0.1  lifecycle_1.0.4  compiler_4.3.3   dplyr_1.1.4     
+[17] Rcpp_1.0.12      pkgconfig_2.0.3  lattice_0.22-5   nloptr_2.0.3    
+[21] R6_2.5.1         tidyselect_1.2.0 utf8_1.2.4       pillar_1.9.0    
+[25] splines_4.3.3    magrittr_2.0.3   withr_2.5.0      gtable_0.3.4    
+[29] boot_1.3-30     

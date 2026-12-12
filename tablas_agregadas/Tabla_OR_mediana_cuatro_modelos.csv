@@ -1,0 +1,5 @@
+﻿Desenlace,Covariable de nivel servicio,"Varianza entre servicios, σ² (IC 95%)",OR mediana (IC 95%),Varianza explicada
+Cualquier reperfusión,Ninguna,"0,255 (0,154–0,458)","1,62 (1,45–1,91)",–
+Cualquier reperfusión,Macrozona,"0,212 (0,128–0,380)","1,55 (1,41–1,80)",17%
+Trombectomía,Ninguna,"4,202 (2,272–8,620)","7,07 (4,21–16,45)",–
+Trombectomía,Centro propio (lista 2020),"2,190 (1,162–4,556)","4,10 (2,80–7,66)",48%

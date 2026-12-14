@@ -36,7 +36,6 @@ Los scripts de Python y bash leen las carpetas de trabajo desde variables de ent
 
 - R 4.3.3 con `data.table`, `lme4` 1.1-35.1, `ggplot2`, `scales`, `ragg`, `officer` y `flextable`. Fuente Liberation Sans para las figuras.
 - Python 3 con `pandas`, `numpy`, `pyarrow`, `matplotlib` y `openpyxl`; `bash`, `unar`, `iconv` y `awk` para la preparación de las bases.
-- Los modelos multinivel con IC de perfil tardan entre 30 y 60 minutos.
 
 ## Licencias
 

@@ -2,7 +2,7 @@
 # Reperfusión del ACV isquémico en la red pública chilena (GRD FONASA 2019–2025)
 # Fase 5 — Análisis complementarios A1–A8
 #
-# Uso:  LANG=C.UTF-8 Rscript fase5_analisis.R <base_analitica.csv> <dir_deis> <dir_salida> [--reusar]
+# Uso:  LANG=C.UTF-8 Rscript analisis_fase5.R <base_analitica.csv> <dir_deis> <dir_salida> [--reusar]
 #       <dir_deis>: carpeta con subcarpetas 2019 ... 2025, cada una con el CSV de egresos DEIS.
 #       --reusar: usa los modelos guardados en <dir_salida>/resultados/modelos_fase5.rds
 #                 (los modelos multinivel con IC de perfil tardan ~30–60 min).
@@ -28,9 +28,9 @@ suppressPackageStartupMessages({
   library(officer); library(flextable)
 })
 if (!isTRUE(l10n_info()[["UTF-8"]]))
-  stop("Ejecute el script en un locale UTF-8, p. ej.: LANG=C.UTF-8 Rscript fase5_analisis.R ...")
+  stop("Ejecute el script en un locale UTF-8, p. ej.: LANG=C.UTF-8 Rscript analisis_fase5.R ...")
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) < 3) stop("Uso: Rscript fase5_analisis.R <base.csv> <dir_deis> <dir_salida> [--reusar]")
+if (length(args) < 3) stop("Uso: Rscript analisis_fase5.R <base.csv> <dir_deis> <dir_salida> [--reusar]")
 f_in <- args[1]; dir_deis <- args[2]; out <- args[3]
 for (s in c("tablas", "figuras", "resultados"))
   dir.create(file.path(out, s), recursive = TRUE, showWarnings = FALSE)

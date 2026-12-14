@@ -22,7 +22,7 @@ suppressPackageStartupMessages(library(lme4))
 t0 <- Sys.time()
 
 CTRL <- glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 2e5))
-ajustar <- function(f, ag) {          # = fase5_analisis.R
+ajustar <- function(f, ag) {          # = analisis_fase5.R
   m <- tryCatch(glmer(f, data = ag, family = binomial, nAGQ = 10, control = CTRL),
                 error = function(e) NULL)
   metodo <- "AGHQ 10 puntos"

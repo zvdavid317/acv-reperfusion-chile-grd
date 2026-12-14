@@ -16,6 +16,6 @@ Verificado el 2026-11-03: una nueva corrida reproduce la base entregada en la fa
 5. `flujo.py`: dibuja `diagrama_flujo_cohorte.png/.pdf` a partir de `flujo_cohorte.csv`.
 
 ## Notas
-- Las rutas están fijas al inicio de cada script (`/home/claude/work/...`); hay que ajustarlas al equipo donde se corran.
+- Las carpetas se definen con las variables de entorno `GRD_RAW` (por defecto `./raw`) y `GRD_WORK` (por defecto `./work`); `validar.py` usa además `GRD_TABLA_MAESTRA`. Ejemplo: `export GRD_RAW=/datos/raw GRD_WORK=/datos/work; ./prep.sh GRD_2019.zip 2019`.
 - `validar.py` usa la tabla maestra de hospitales de FONASA (`Tablas_maestras_bases_GRD.xlsx`) para los nombres.
 - Las decisiones de diseño (D1–D6 y D9) están descritas en el encabezado de `cohorte.py`.

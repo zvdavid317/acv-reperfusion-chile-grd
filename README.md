@@ -12,14 +12,11 @@ Código, material suplementario y tablas agregadas del estudio sobre trombólisi
 | `codigo/02_analisis_principal/` | Análisis principal: proporciones anuales, tendencia (Poisson) y regresión logística multinivel. |
 | `codigo/03_analisis_complementario/` | Análisis complementarios (trombectomía multinivel, trombólisis total, brecha, cohorte cerrada, macrorregiones, hospitales, cobertura DEIS). |
 | `codigo/04_revision_pares/` | Recálculos y figuras de la revisión: OR mediana, Tabla 3, Figuras 1 y 2, egresos I64–I66. Ver `EJECUTAR.txt`. |
+| `diccionario/` | Diccionario de variables de la base analítica por episodio. |
 | `suplemento/` | Material suplementario (Word y PDF) y sus tablas S1–S22 en CSV (`tablas_csv/`). |
 | `tablas_agregadas/` | Tablas del artículo derivadas del análisis (Tabla 3 y OR medianas), en CSV. |
 | `cifras/` | Cifras agregadas que respaldan el texto, con los controles de las figuras. |
 | `figuras/` | Figuras 1 y 2 (TIFF 600 ppi, PDF, PNG). |
-
-## Qué no contiene
-
-La base analítica por episodio (86.091 episodios) **no se deposita**. Incluye el identificador seudonimizado del paciente, la fecha de nacimiento o edad, el sexo, la comuna y fechas de ingreso y alta, y combinarlos podría permitir reidentificar. Tampoco se redistribuyen las bases originales. Todos los resultados del artículo pueden reproducirse descargando las bases públicas y ejecutando el código.
 
 ## Fuentes de datos (públicas)
 
@@ -33,7 +30,7 @@ La base analítica por episodio (86.091 episodios) **no se deposita**. Incluye e
 3. Ejecutar el análisis principal y los complementarios con `Rscript` en un locale UTF-8, por ejemplo `LANG=C.UTF-8 Rscript analisis_fase2.R <base.csv> <salida>`.
 4. Ejecutar `codigo/04_revision_pares/` según `EJECUTAR.txt`.
 
-Los scripts tienen rutas fijas al inicio (por ejemplo `/home/claude/work/...`); hay que ajustarlas al equipo donde se ejecuten.
+Los scripts de Python y bash leen las carpetas de trabajo desde variables de entorno: `GRD_RAW` (bases descomprimidas, por defecto `./raw`), `GRD_WORK` (salidas intermedias, por defecto `./work`) y `GRD_TABLA_MAESTRA` (ruta de `Tablas_maestras_bases_GRD.xlsx` de FONASA, usada por `validar.py`). Los scripts de R reciben las rutas como argumentos.
 
 ## Entorno
 

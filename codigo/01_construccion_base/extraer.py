@@ -1,11 +1,13 @@
 """Extracción anual GRD: subconjunto I63, tabla de enlace y cortes de outlier por GRD."""
-import pandas as pd, numpy as np, sys
+import pandas as pd, numpy as np, sys, os
+# Carpetas de trabajo: variables de entorno GRD_WORK y GRD_RAW (por defecto ./work y ./raw)
+WORK=os.environ.get('GRD_WORK','work'); RAW=os.environ.get('GRD_RAW','raw')
 f, yr = sys.argv[1], sys.argv[2]
-out='/home/claude/work/anual/'
+out=os.path.join(WORK,'anual')+'/'; os.makedirs(out,exist_ok=True)
 b=open(f,'rb').read(4)
 enc='utf-16' if b[:2] in (b'\xff\xfe',b'\xfe\xff') else 'utf-8-sig'
 d=pd.read_csv(f,sep='|',dtype=str,encoding=enc,keep_default_na=False,on_bad_lines='warn')
-ref=open('/home/claude/raw/2019/GRD_PUBLICO_2019.txt',encoding='utf-8').readline().strip().split('|')
+ref=open(os.path.join(RAW,'2019','GRD_PUBLICO_2019.txt'),encoding='utf-8').readline().strip().split('|')
 cols=[c.strip() for c in d.columns]; print('codificación',enc,'| n col',d.shape[1],'| faltan vs 2019:',[c for c in ref if c not in cols and c!='CIP_ENCRIPTADO'],'| nuevas:',[c for c in cols if c not in ref and c!='ID_BENEFICIARIO'])
 d.columns=[c.strip() for c in d.columns]; d=d.rename(columns={'ID_BENEFICIARIO':'CIP_ENCRIPTADO'})
 for c in d.columns: d[c]=d[c].str.strip()

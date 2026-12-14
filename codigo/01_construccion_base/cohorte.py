@@ -16,8 +16,11 @@ Decisiones de diseño:
  D6 Charlson (Quan 2005) sin enfermedad cerebrovascular ni hemiplejia.
  D9 subregistro_tl_hosp marca hospital-años con >=100 episodios y trombólisis <2% (sensibilidad).
 """
-import pandas as pd, numpy as np, re
-A = '/home/claude/work/anual/'; O = '/home/claude/work/out/'
+import pandas as pd, numpy as np, re, os
+# Carpeta de trabajo: variable de entorno GRD_WORK (por defecto ./work)
+WORK = os.environ.get('GRD_WORK', 'work')
+A = os.path.join(WORK, 'anual') + '/'; O = os.path.join(WORK, 'out') + '/'
+os.makedirs(O, exist_ok=True)
 YEARS = range(2019, 2026)
 PC = [f'PROCEDIMIENTO{i}' for i in range(1, 31)]
 DX2 = [f'DIAGNOSTICO{i}' for i in range(2, 36)]
@@ -194,4 +197,4 @@ out.to_csv(O + 'base_analitica_acv_2019_2025.csv', index=False, encoding='utf-8'
 paso('Episodios en la base analítica (análisis principal)', len(out))
 paso('  Sensibilidad: sin ingreso por traslado', int((out.traslado_ingreso == 0).sum()))
 pd.DataFrame(flujo).to_csv(O + 'flujo_cohorte.csv', index=False)
-s[['id_episodio', 'eid', 'row']].to_parquet('/home/claude/work/map_ids.parquet')
+s[['id_episodio', 'eid', 'row']].to_parquet(os.path.join(WORK, 'map_ids.parquet'))

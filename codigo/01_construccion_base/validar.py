@@ -1,6 +1,8 @@
-import pandas as pd, numpy as np
-O='/home/claude/work/out/'
-h=pd.read_excel('/home/claude/dic/f14ed162-Tablas_maestras_bases_GRD_1.xlsx',sheet_name='Hospitales');h.columns=['cod','nom'];h.cod=h.cod.astype(str);H=dict(zip(h.cod,h.nom))
+import pandas as pd, numpy as np, os
+# GRD_WORK: carpeta de trabajo (por defecto ./work). GRD_TABLA_MAESTRA: ruta de Tablas_maestras_bases_GRD.xlsx (FONASA)
+WORK=os.environ.get('GRD_WORK','work'); O=os.path.join(WORK,'out')+'/'
+TABLA_MAESTRA=os.environ.get('GRD_TABLA_MAESTRA','Tablas_maestras_bases_GRD.xlsx')
+h=pd.read_excel(TABLA_MAESTRA,sheet_name='Hospitales');h.columns=['cod','nom'];h.cod=h.cod.astype(str);H=dict(zip(h.cod,h.nom))
 H.setdefault('200717','[código no listado en tabla maestra; pacientes de Padre Las Casas/Temuco]')
 b=pd.read_csv(O+'base_analitica_acv_2019_2025.csv',dtype=str,low_memory=False)
 for c in ['anio','trombolisis','trombectomia']: b[c]=b[c].astype(int)
@@ -33,7 +35,7 @@ pc=[f'PROCEDIMIENTO{i}' for i in range(1,31)]
 alt={'39.74':'Trombectomía (desenlace)','99.10':'Trombolítico (desenlace)','39.72':'Reparación endovascular oclusión cabeza/cuello','39.79':'Otra reparación endovascular con injerto','00.62':'Angioplastia intracraneal','00.65':'Stent intracraneal','17.54':'Aterectomía intracraneal','39.50':'Angioplastia vaso no coronario','38.01':'Incisión vaso intracraneal (embolectomía abierta)','99.29':'Otra sustancia inyectada'}
 rows=[]
 for y in range(2019,2026):
-    s=pd.read_parquet(f'/home/claude/work/anual/i63_{y}.parquet'); s=s[s.DIAGNOSTICO1!='I63.6']
+    s=pd.read_parquet(os.path.join(WORK,'anual',f'i63_{y}.parquet')); s=s[s.DIAGNOSTICO1!='I63.6']
     P=s[pc]; tbx=(P=='39.74').any(axis=1)
     for c,dsc in alt.items():
         m=(P==c).any(axis=1)

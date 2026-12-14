@@ -3,7 +3,7 @@
 # Reperfusión del ACV isquémico en la red pública chilena (GRD FONASA 2019–2025)
 #
 # Este archivo NO cambia el diseño: copia sin modificaciones las definiciones de
-# analisis_fase2.R y fase5_analisis.R (cohorte, factores, lista MINSAL 2020,
+# analisis_fase2.R y analisis_fase5.R (cohorte, factores, lista MINSAL 2020,
 # nombres de hospitales, Wilson, formato chileno, OR mediana). Lo cargan los scripts rev_*.R.
 # Uso: source("rev_comun.R") tras definir f_in (ruta de base_analitica_acv_2019_2025.csv).
 # =============================================================================
@@ -16,7 +16,7 @@ if (!isTRUE(l10n_info()[["UTF-8"]]))
 d <- fread(f_in, encoding = "UTF-8",
            colClasses = list(character = c("cod_hospital_indice", "cod_hospital_trombectomia",
                                            "grd_indice", "comuna_res")))
-# Verificación frente a las fases 2 y 5 (idéntica a fase5_analisis.R)
+# Verificación frente a las fases 2 y 5 (idéntica a analisis_fase5.R)
 verif <- data.table(
   control = c("Episodios", "Solo trombólisis", "Trombectomía", "Sin ingresos por traslado",
               "Sin subregistro (D9)", "Servicios de salud"),

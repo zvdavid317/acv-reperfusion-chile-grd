@@ -1,7 +1,8 @@
-import pandas as pd, matplotlib; matplotlib.use('Agg')
+import pandas as pd, os, matplotlib; matplotlib.use('Agg')
+O=os.path.join(os.environ.get('GRD_WORK','work'),'out')+'/'  # GRD_WORK: carpeta de trabajo (por defecto ./work)
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
-f=pd.read_csv('/home/claude/work/out/flujo_cohorte.csv'); n=dict(zip(f.paso,f.n))
+f=pd.read_csv(O+'flujo_cohorte.csv'); n=dict(zip(f.paso,f.n))
 v=list(f.n)
 def fmt(x): return f'{x:,}'.replace(',','.')
 main=[('Egresos en bases GRD FONASA\n2019–2025',v[0]),('Diagnóstico principal I63',v[1]),('Elegibles',v[5]),('Episodios analizados\n(análisis principal)',v[6])]
@@ -21,4 +22,4 @@ for (pos,lines),ya,yb in zip(side,ys[:-1],ys[1:]):
     ax.text(6.15,ym,'Excluidos:\n'+'\n'.join(lines) if pos<2.5 else '\n'.join(lines),ha='left',va='center',fontsize=8)
     ax.plot([X+W/2,6.0],[ym,ym],color='black',lw=1)
 ax.text(X+W/2,-0.45,f'Análisis de sensibilidad, excluye ingresos por traslado: n = {fmt(v[8])}',ha='center',va='center',fontsize=8,style='italic')
-plt.savefig('/home/claude/work/out/diagrama_flujo_cohorte.png',dpi=300,bbox_inches='tight'); plt.savefig('/home/claude/work/out/diagrama_flujo_cohorte.pdf',bbox_inches='tight')
+plt.savefig(O+'diagrama_flujo_cohorte.png',dpi=300,bbox_inches='tight'); plt.savefig(O+'diagrama_flujo_cohorte.pdf',bbox_inches='tight')

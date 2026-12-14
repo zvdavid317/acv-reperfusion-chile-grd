@@ -2,8 +2,6 @@
 
 Código, material suplementario y tablas agregadas del estudio sobre trombólisis y trombectomía en el ACV isquémico en la red pública chilena (hospitales públicos GRD), según macrozona y servicio de salud de residencia. Datos: bases GRD de FONASA 2019–2025.
 
-> Estado: borrador. Cuando el artículo se publique se agregará la referencia completa y el DOI de Zenodo.
-
 ## Qué contiene
 
 | Carpeta | Contenido |
@@ -36,11 +34,3 @@ Los scripts de Python y bash leen las carpetas de trabajo desde variables de ent
 
 - R 4.3.3 con `data.table`, `lme4` 1.1-35.1, `ggplot2`, `scales`, `ragg`, `officer` y `flextable`. Fuente Liberation Sans para las figuras.
 - Python 3 con `pandas`, `numpy`, `pyarrow`, `matplotlib` y `openpyxl`; `bash`, `unar`, `iconv` y `awk` para la preparación de las bases.
-
-## Licencias
-
-Código: MIT (`LICENSE`). Contenido (suplemento, tablas, cifras, figuras): CC BY 4.0 (`LICENSE-CONTENIDO.md`).
-
-## Cómo citar
-
-[Completar con la referencia del artículo y el DOI de Zenodo cuando estén disponibles.]
